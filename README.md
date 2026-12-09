@@ -2,7 +2,20 @@
 
 기존 여행 준비 웹 플래너의 Supabase 데이터 구조를 재사용한 React Native + TypeScript 앱입니다. Expo Router의 하단 탭으로 한눈에 보기, 일정, 예산, 입장권, 짐 싸기, 여행 기록을 제공합니다.
 
-> 저장소에는 가상 폴백 데이터만 포함됩니다. 본인의 Google 계정으로 로그인하면 웹 플래너의 현재 여행을 불러오고 변경사항을 같은 Supabase 행에 저장합니다.
+> 로그인 전에는 코드에 포함된 가상 `도쿄 여행` 기본 정보와 샘플 준비물이 표시됩니다. 일정·지출·입장권·지난 여행 목록은 비어 있고 예산은 0원으로 시작합니다. 등록된 Google 계정으로 로그인하면 웹 플래너의 현재 여행 데이터를 불러옵니다.
+
+로그인은 개발자 본인 계정만 허용되며, 로그인 후 화면은 아래 탭별 스크린샷으로 확인할 수 있습니다.
+
+## 화면 미리보기
+
+아래 파일명으로 화면 캡처를 추가하면 각 탭의 이미지가 표시됩니다.
+
+<!-- ![한눈에 보기 탭](docs/screenshots/overview.png) -->
+<!-- ![일정 탭](docs/screenshots/plans.png) -->
+<!-- ![예산 탭](docs/screenshots/budget.png) -->
+<!-- ![입장권 탭](docs/screenshots/tickets.png) -->
+<!-- ![짐 싸기 탭](docs/screenshots/packing.png) -->
+<!-- ![여행 기록 탭](docs/screenshots/history.png) -->
 
 ## 구현 기능
 
@@ -12,7 +25,8 @@
 - 원화/엔화 지출 및 KB Pay/엔화 현금 결제 수단 표시
 - 준비물 체크/해제, 전체/기내/위탁 필터와 진행률
 - 지난 여행의 DAY별 상세 기록 펼치기
-- 기존 Supabase Google 로그인과 `travel_data` 전체 현재 여행 동기화
+- 기존 Supabase Google 로그인과 `travel_data` 연결
+- 모바일에서 일정·지출·입장권·준비물을 추가·삭제하고 준비물 체크 상태를 변경하면 웹 데이터에 반영
 
 ## Supabase 모바일 리디렉션 설정
 
@@ -45,7 +59,7 @@ src/components/AppScreen.tsx   모바일 공통 헤더와 카드 스타일
 ## 설치와 빠른 확인
 
 ```powershell
-cd "C:\Users\최가은\Desktop\최가은\여행\travel-planner-mobile"
+cd travel-planner-mobile
 npm install
 npm run start:iphone
 ```
@@ -59,12 +73,12 @@ npm run start:iphone
 
 ## iPhone 개발 빌드 — Windows에서 EAS 사용
 
-Expo Go가 아닌 독립된 개발용 앱을 iPhone에 설치하려면 EAS 클라우드 빌드를 사용합니다. Apple의 기기 등록과 앱 서명 때문에 Apple Developer 계정이 필요합니다.
+Expo Go에서 Google 로그인, Supabase 데이터 불러오기, 6개 탭 표시와 모바일의 추가·삭제·준비물 체크 변경이 웹 데이터에 반영되는 것을 확인했습니다. 개발 빌드는 필수가 아니며, Expo Go와 분리된 독립 개발 앱이 필요할 때 선택할 수 있습니다.
 
-Google OAuth는 안정적인 `travelpieces://` 복귀 주소가 필요하므로 Expo Go가 아니라 이 개발 빌드에서 확인합니다. Expo Go에서는 로컬 체크리스트 UI만 확인할 수 있습니다.
+독립 개발 앱을 iPhone에 설치하려면 EAS 클라우드 빌드를 사용합니다. Apple의 기기 등록과 앱 서명 때문에 Apple Developer 계정이 필요합니다.
 
 ```powershell
-cd "C:\Users\최가은\Desktop\최가은\여행\travel-planner-mobile"
+cd travel-planner-mobile
 npm install
 npx eas-cli@latest login
 npx eas-cli@latest build --profile development --platform ios
