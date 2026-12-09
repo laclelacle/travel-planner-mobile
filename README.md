@@ -2,20 +2,45 @@
 
 기존 여행 준비 웹 플래너의 Supabase 데이터 구조를 재사용한 React Native + TypeScript 앱입니다. Expo Router의 하단 탭으로 한눈에 보기, 일정, 예산, 입장권, 짐 싸기, 여행 기록을 제공합니다.
 
+Codex로 구현했고, 기능 요구사항 정의와 실기기 검증은 직접 진행했습니다.
+
 > 로그인 전에는 코드에 포함된 가상 `도쿄 여행` 기본 정보와 샘플 준비물이 표시됩니다. 일정·지출·입장권·지난 여행 목록은 비어 있고 예산은 0원으로 시작합니다. 등록된 Google 계정으로 로그인하면 웹 플래너의 현재 여행 데이터를 불러옵니다.
 
 로그인은 개발자 본인 계정만 허용되며, 로그인 후 화면은 아래 탭별 스크린샷으로 확인할 수 있습니다.
 
 ## 화면 미리보기
 
-아래 파일명으로 화면 캡처를 추가하면 각 탭의 이미지가 표시됩니다.
+### 1. 한눈에 보기
 
-<!-- ![한눈에 보기 탭](docs/screenshots/overview.png) -->
-<!-- ![일정 탭](docs/screenshots/plans.png) -->
-<!-- ![예산 탭](docs/screenshots/budget.png) -->
-<!-- ![입장권 탭](docs/screenshots/tickets.png) -->
-<!-- ![짐 싸기 탭](docs/screenshots/packing.png) -->
-<!-- ![여행 기록 탭](docs/screenshots/history.png) -->
+![한눈에 보기 탭](docs/screenshots/overview.png)
+
+### 2. 일정
+
+![일정 탭](docs/screenshots/plans.png)
+
+### 3. 예산
+
+![예산 요약과 지출 입력](docs/screenshots/budget.png)
+
+#### 총 지출 기록 목록
+
+![예산 탭의 총 지출 기록 목록](docs/screenshots/budget-list.png)
+
+### 4. 입장권
+
+![입장권 탭](docs/screenshots/tickets.png)
+
+### 5. 짐 싸기
+
+![짐 싸기 입력과 진행률](docs/screenshots/packing.png)
+
+#### 준비물 목록
+
+![짐 싸기 탭의 준비물 목록](docs/screenshots/packing-list.png)
+
+### 6. 여행 기록
+
+![여행 기록 탭](docs/screenshots/history.png)
 
 ## 구현 기능
 
@@ -35,7 +60,6 @@ Supabase Dashboard의 `Authentication → URL Configuration → Redirect URLs`�
 ```text
 travelpieces://google-auth
 ```
-
 기존 웹사이트 Redirect URL은 삭제하지 않습니다. 모바일 앱에는 Project URL과 Publishable key만 사용하며 `service_role` 키는 넣지 않습니다.
 
 ## 프로젝트 구조
@@ -111,7 +135,3 @@ npm run start:dev-client
 npm run typecheck
 npx expo-doctor
 ```
-
-## GitHub에 올리기 전
-
-`node_modules`, 로컬 Expo 캐시, 자동 생성되는 `android`/`ios` 폴더는 `.gitignore`에 포함되어 있습니다. 원격 저장소 생성과 공개 여부는 직접 결정하세요.
