@@ -1,0 +1,15 @@
+import { useState } from 'react';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { AppScreen, ui } from '../../components/AppScreen';
+import { useTravelData } from '../../context/TravelDataContext';
+
+export default function TicketsScreen() {
+  const { data, updateData } = useTravelData();
+  const [date,setDate]=useState(data.trip.startDate); const [name,setName]=useState(''); const [theme,setTheme]=useState('티켓'); const [place,setPlace]=useState(''); const [price,setPrice]=useState(''); const [currency,setCurrency]=useState<'KRW'|'JPY'>('KRW');
+  const add=()=>{if(!name.trim())return; const value=Number(price.replace(/,/g,''))||0; updateData(d=>({...d,tickets:[...d.tickets,{id:Date.now(),date,name:name.trim(),theme,place,bookingNo:'',price:value,currency,priceKrw:currency==='KRW'?value:0,priceJpy:currency==='JPY'?value:0,status:'예정'}]}));setName('');setPlace('');setPrice('');};
+  return <AppScreen title="입장권" eyebrow="TICKETS">
+    <View style={ui.card}><Text style={ui.cardTitle}>입장권 추가</Text><TextInput value={date} onChangeText={setDate} placeholder="YYYY-MM-DD" style={ui.input}/><TextInput value={name} onChangeText={setName} placeholder="입장권 이름" style={ui.input}/><View style={ui.row}><TextInput value={theme} onChangeText={setTheme} placeholder="테마" style={[ui.input,styles.flex]}/><TextInput value={place} onChangeText={setPlace} placeholder="장소" style={[ui.input,styles.flex]}/></View><View style={ui.row}><TextInput value={price} onChangeText={setPrice} keyboardType="number-pad" placeholder="금액" style={[ui.input,styles.flex]}/><Pressable onPress={()=>setCurrency(currency==='KRW'?'JPY':'KRW')} style={[ui.button,styles.currency]}><Text style={ui.buttonText}>{currency}</Text></Pressable></View><Pressable onPress={add} style={ui.button}><Text style={ui.buttonText}>＋ 추가</Text></Pressable></View>
+    <View style={ui.card}><Text style={ui.cardTitle}>날짜순 입장권 · {data.tickets.length}개</Text>{[...data.tickets].sort((a,b)=>a.date.localeCompare(b.date)).map((t,i)=><View key={t.id}><View style={styles.ticket}><View style={styles.date}><Text style={styles.dateText}>{t.date}</Text><Text style={styles.theme}>{t.theme||'입장권'}</Text></View><View style={styles.copy}><Text style={styles.name}>{t.name}</Text><Text style={ui.muted}>{t.place||'-'} · {t.status}{t.pdfName?' · PDF 있음':''}</Text></View><View><Text style={styles.price}>{t.currency==='JPY'?'¥':'₩'}{Number(t.price).toLocaleString()}</Text><Pressable onPress={()=>updateData(d=>({...d,tickets:d.tickets.filter(x=>x.id!==t.id)}))}><Text style={ui.delete}>삭제</Text></Pressable></View></View>{i<data.tickets.length-1&&<View style={ui.divider}/>}</View>)}</View>
+  </AppScreen>;
+}
+const styles=StyleSheet.create({flex:{flex:1},currency:{width:80,marginBottom:8},ticket:{flexDirection:'row',alignItems:'center'},date:{width:90},dateText:{color:'#326EAA',fontWeight:'900',fontSize:12},theme:{color:'#71869D',fontSize:11,marginTop:3},copy:{flex:1},name:{color:'#142A44',fontWeight:'900',marginBottom:4},price:{color:'#142A44',fontWeight:'900',textAlign:'right'}});
